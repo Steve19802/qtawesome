@@ -196,7 +196,11 @@ class CharIconPainter:
             alpha = color[1]
             color = color[0]
 
-        qcolor = QColor(color)
+        if callable(color):
+            qcolor = QColor(color())
+        else:
+            qcolor = QColor(color)
+
         if alpha:
             qcolor.setAlpha(alpha)
 
@@ -477,7 +481,7 @@ class IconicFont(QObject):
         return self.icon_cache[cache_key]
 
     def _parse_options(self, specific_options, general_options, name):
-        live_dict = {k: v() if callable(v) else v for k, v in _default_options.items()}
+        live_dict = {k: v for k, v in _default_options.items()}
 
         options = dict(live_dict, **general_options)
         options.update(specific_options)
